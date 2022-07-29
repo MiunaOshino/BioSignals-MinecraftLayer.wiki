@@ -18,7 +18,7 @@
 ### Adding an "image"
 * Due to Minecraft limitations without a client modification, the only way we can display images above a player is through items. Thus, we have to trick the player's game into displaying custom items for us. There are 4 crucial files for this : 
 
-1. minecraft/models/item/barrier.json: to display a custom item, we need to change the data of an existing item. I have chosen the (https://minecraft.fandom.com/wiki/Barrier)[barrier] because of its appearance resembling the emoji 🚫 by default (which will be used if the resource pack does not load). The data that needs to be changed is "overrides", it is an array of objects that define conditions in which the texture can be replaced.
+1. assets/minecraft/models/item/barrier.json: to display a custom item, we need to change the data of an existing item. I have chosen the (https://minecraft.fandom.com/wiki/Barrier)[barrier] because of its appearance resembling the emoji 🚫 by default (which will be used if the resource pack does not load). The data that needs to be changed is "overrides", it is an array of objects that define conditions in which the texture can be replaced.
    ```JSON
    "overrides": [
       {
@@ -32,7 +32,7 @@
    ```
    Essentially, "custom_model_data" is a unique ID that points to the field "model", telling the game to load this texture instead. The plugin sends the ID, this file points the game to the model, which is the second file in this list :
 
-2. biosignals/models/item/error.json: notice the format in the model property in barrier.json, it points to this file name.
+2. assets/biosignals/models/item/error.json: notice the format in the model property in barrier.json, it points to this file name.
    ```JSON
    {
       "parent": "minecraft:item/generated",
@@ -44,7 +44,7 @@
    ```
    "parent" points to the internal name for a simple item in the game, without any special rendering properties.
    "textures" is an object containing different texture names, we only need one specified in "layer0", the default layer. Notice the format here too, it points to the next file :
-3. biosignals/textures/item/error.png
+3. assets/biosignals/textures/item/error.png
 
    This is simply our image texture. It needs to have height equal to width, preferably a power of 2 for rendering issues.
 
@@ -63,3 +63,24 @@
    "material_override" points to the material name of the item we want to use to display custom items. A material points to an item, which needs to correspond to file 1 here in this list.
 
    "custom_model_data_map" is an object containing all the custom model names, mapped to a custom_model_data. This will then be evaluated against file 1 in the list to find the corresponding model. Note that this specific variable does not need to exactly correspond to file 2 and 3's names, it is the name however that the plugin expects to receive from its database query, as "picture_url".
+
+### Adding a sound
+* There are only two files we need to worry about for sounds : 
+
+1. assets/biosignals/sounds.json
+   ```JSON
+   {
+       "entity.player.realtimeupdate.test" :
+       {
+           "replace": "false",
+           "sounds": [
+               {
+                   "name": "biosignals:player/realtimeupdate/test",
+                   "volume": 1.0
+               }
+           ]
+       }
+   }
+   ```
+
+## 4. server.properties
