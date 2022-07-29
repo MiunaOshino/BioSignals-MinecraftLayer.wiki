@@ -53,7 +53,7 @@
           "error": 1
       }
    }
-```
+   ```
    "config_version" is simply the version of the configuration, it resets the file if a mismatch is found between what the plugin expects.
    "material_override" points to the material name of the item we want to use to display custom items. A material points to an item, which needs to correspond to file 1 here in this list.
    "custom_model_data_map" is an object containing all the custom model names, mapped to a custom_model_data. This will then be evaluated against file 1 in the list to find the corresponding model. Note that this specific variable does not need to exactly correspond to file 2 and 3's names, it is the name however that the plugin expects to receive from its database query, as "picture_url".
