@@ -20,13 +20,13 @@
 1. minecraft/models/item/barrier.json: to display a custom item, we need to change the data of an existing item. I have chosen the (https://minecraft.fandom.com/wiki/Barrier)[barrier] because of its appearance resembling the emoji 🚫 by default (which will be used if the resource pack does not load). The data that needs to be changed is "overrides", it is an array of objects that define conditions in which the texture can be replaced.
    ```JSON
    "overrides": [
-    {
-        "predicate":
-        {
-        "custom_model_data": 1
-        },
-        "model": "biosignals:item/error"
-    }
+   {
+       "predicate":
+       {
+          "custom_model_data": 1
+       },
+       "model": "biosignals:item/error"
+   }
 ]
    ```
 2. f
