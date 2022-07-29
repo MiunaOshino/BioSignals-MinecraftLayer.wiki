@@ -18,4 +18,4 @@
 ### Adding an "image"
 * Due to Minecraft limitations without a client modification, the only way we can display images above a player is through items. Thus, we have to trick the player's game into displaying custom items for us. There are 4 crucial files for this : 
 * 1. e
-2. f
+ 2. f
