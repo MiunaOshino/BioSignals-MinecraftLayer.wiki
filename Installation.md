@@ -1,4 +1,4 @@
-### Minecraft layer for BioSignals
+# Minecraft layer for BioSignals
 ## 1. Server installation
 * First, make sure you have java 17 installed, this is required by Minecraft in recent versions.
 * Then, we need to download Spigot. Download the [BuildTool.jar](https://hub.spigotmc.org/jenkins/job/BuildTools/lastSuccessfulBuild/artifact/target/BuildTools.jar) and place it in the directory you want to install the server in.
