@@ -8,8 +8,14 @@
 
 ## 2. Plugin installation
 * After running the server successfully, a folder named "plugins" will be created. Download the dependency plugin [DecentHolograms](https://github.com/DecentSoftware-eu/DecentHolograms/releases) and place it in this folder. (This plugin was built against version 2.5.2 but newer versions should be compatible)
-* Download [this plugin](https://github.com/MiunaOshino/BioSignals-MinecraftLayer/releases) and place it in the folder as well.
+* Download [the jar file from this plugin](https://github.com/MiunaOshino/BioSignals-MinecraftLayer/releases) and place it in the folder as well.
 
 ## 3. Resource pack creation
 * Due to Minecraft limitations, it is not possible to automatically download and play sounds and send them to the player to use, we have to work through a resource pack, which also has its limitations.
-* 
+* Download (https://github.com/MiunaOshino/BioSignals-MinecraftLayer/releases)[the sample resource pack] provided in this repository. This will give you an example of the structure of a resource pack.
+### Important files
+> pack.mcmeta: this file contains crucial information for the pack. **Do not edit the value "pack_format".** "description" can be changed to reflect the description of the pack, visible to the player.
+### Adding an "image"
+> Due to Minecraft limitations without a client modification, the only way we can display images above a player is through items. Thus, we have to trick the player's game into displaying custom items for us. There are 4 crucial files for this : 
+> 1. e
+> 2. f
