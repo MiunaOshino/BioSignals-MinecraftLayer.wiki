@@ -20,25 +20,25 @@
 1. minecraft/models/item/barrier.json: to display a custom item, we need to change the data of an existing item. I have chosen the (https://minecraft.fandom.com/wiki/Barrier)[barrier] because of its appearance resembling the emoji 🚫 by default (which will be used if the resource pack does not load). The data that needs to be changed is "overrides", it is an array of objects that define conditions in which the texture can be replaced.
    ```JSON
    "overrides": [
-   {
-       "predicate":
-       {
-          "custom_model_data": 1
-       },
-       "model": "biosignals:item/error"
-   }
+      {
+         "predicate":
+         {
+            "custom_model_data": 1
+         },
+         "model": "biosignals:item/error"
+      }
    ]
    ```
    Essentially, "custom_model_data" is a unique ID that points to the field "model", telling the game to load this texture instead. The plugin sends the ID, this file points the game to the model, which is the second file in this list :
 2. biosignals/models/item/error.json: notice the format in the model property in barrier.json, it points to this file name.
    ```JSON
    {
-    "parent": "minecraft:item/generated",
-    "textures":
-    {
-        "layer0": "biosignals:item/error"
-    }
-}
+      "parent": "minecraft:item/generated",
+      "textures":
+      {
+         "layer0": "biosignals:item/error"
+      }
+   }
    ```
    "parent" points to the internal name for a simple item in the game, without any special rendering properties.
    "textures" is an object containing different texture names, we only need one specified in "layer0", the default layer. Notice the format here too, it points to the next file :
@@ -47,12 +47,12 @@
 4. ⚠️Lastly this file is outside of the resource pack. In the server's directory, in the folder plugins/BioSignals-MinecraftLayer, is config.json:
    ```JSON
    {
-    "config_version": 1,
-    "material_override": "BARRIER",
-    "custom_model_data_map": {
-            "error": 1
-    }
-}
+      "config_version": 1,
+      "material_override": "BARRIER",
+      "custom_model_data_map": {
+          "error": 1
+      }
+   }
 ```
    "config_version" is simply the version of the configuration, it resets the file if a mismatch is found between what the plugin expects.
    "material_override" points to the material name of the item we want to use to display custom items. A material points to an item, which needs to correspond to file 1 here in this list.
