@@ -46,7 +46,7 @@
    "textures" is an object containing different texture names, we only need one specified in "layer0", the default layer. Notice the format here too, it points to the next file :
 3. assets/biosignals/textures/item/error.png
 
-   This is simply our image texture. It needs to have height equal to width, preferably a power of 2 for rendering issues.
+   This is simply our image texture. It needs to be a PNG with height equal to width, preferably a power of 2 for rendering issues.
 
 4. ⚠️Lastly this file is outside of the resource pack. In the server's directory, in the folder plugins/BioSignals-MinecraftLayer, is config.json:
    ```JSON
@@ -67,7 +67,7 @@
 ### Adding a sound
 * There are only two files we need to worry about for sounds : 
 
-1. assets/biosignals/sounds.json
+1. assets/biosignals/sounds.json: This is a file that contains the name and the path of all custom sounds of our plugin.
    ```JSON
    {
        "entity.player.realtimeupdate.test" :
@@ -83,4 +83,13 @@
    }
    ```
 
+   The root object contains a list of named items, containing information about the sound. This name is what will be send by the server, and what the plugin expects it will receive through the database query.
+
+   "replace" is a boolean defining if the sound is a replacement of one of the game's default sounds,
+
+   "sounds" is an array of objects that will be chosen at random. Each of them contains the parameter "name" which points to a path which has to be an OGG file : in this example, again note the format, which points to : 
+
+   2. assets/biosignals/sounds/player/realtimeupdate/test.ogg: this is the sound file, which has to be in the OGG format.
+
 ## 4. server.properties
+   * This file in the server's root directory contains crucial settings for the server. A detailed documentation can be found at https://minecraft.fandom.com/wiki/Server.properties.
