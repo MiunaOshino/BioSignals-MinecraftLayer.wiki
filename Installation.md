@@ -18,7 +18,8 @@
 ### Adding an "image"
 * Due to Minecraft limitations without a client modification, the only way we can display images above a player is through items. Thus, we have to trick the player's game into displaying custom items for us. There are 4 crucial files for this : 
 1. minecraft/models/item/barrier.json: to display a custom item, we need to change the data of an existing item. I have chosen the (https://minecraft.fandom.com/wiki/Barrier)[barrier] because of its appearance resembling the emoji 🚫 by default (which will be used if the resource pack does not load). The data that needs to be changed is "overrides", it is an array of objects that define conditions in which the texture can be replaced.
-   `"overrides": [
+   ``JSON
+     "overrides": [
       {
         "predicate":
         {
@@ -26,5 +27,5 @@
         },
         "model": "biosignals:item/error"
       }
-    ]`
+    ]``
 2. f
