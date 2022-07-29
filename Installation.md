@@ -27,7 +27,7 @@
        },
        "model": "biosignals:item/error"
    }
-]
+   ]
    ```
    Essentially, "custom_model_data" is a unique ID that points to the field "model", telling the game to load this texture instead. The plugin sends the ID, this file points the game to the model, which is the second file in this list :
 2. biosignals/models/item/error.json: notice the format in the model property in barrier.json, it points to this file name.
