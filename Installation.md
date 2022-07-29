@@ -29,4 +29,31 @@
    }
 ]
    ```
-2. f
+   Essentially, "custom_model_data" is a unique ID that points to the field "model", telling the game to load this texture instead. The plugin sends the ID, this file points the game to the model, which is the second file in this list :
+2. biosignals/models/item/error.json: notice the format in the model property in barrier.json, it points to this file name.
+   ```JSON
+   {
+    "parent": "minecraft:item/generated",
+    "textures":
+    {
+        "layer0": "biosignals:item/error"
+    }
+}
+   ```
+   "parent" points to the internal name for a simple item in the game, without any special rendering properties.
+   "textures" is an object containing different texture names, we only need one specified in "layer0", the default layer. Notice the format here too, it points to the next file :
+3. biosignals/textures/item/error.png
+   This is simply our image texture. It needs to have height equal to width, preferably a power of 2 for rendering issues.
+4. ⚠️Lastly this file is outside of the resource pack. In the server's directory, in the folder plugins/BioSignals-MinecraftLayer, is config.json:
+   ```JSON
+   {
+    "config_version": 1,
+    "material_override": "BARRIER",
+    "custom_model_data_map": {
+            "error": 1
+    }
+}
+```
+   "config_version" is simply the version of the configuration, it resets the file if a mismatch is found between what the plugin expects.
+   "material_override" points to the material name of the item we want to use to display custom items. A material points to an item, which needs to correspond to file 1 here in this list.
+   "custom_model_data_map" is an object containing all the custom model names, mapped to a custom_model_data. This will then be evaluated against file 1 in the list to find the corresponding model. Note that this specific variable does not need to exactly correspond to file 2 and 3's names, it is the name however that the plugin expects to receive from its database query, as "picture_url".
