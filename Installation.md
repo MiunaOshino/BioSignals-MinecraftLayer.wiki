@@ -12,13 +12,13 @@
 
 ## 3. Resource pack creation
 * Due to Minecraft limitations, it is not possible to automatically download and play sounds and send them to the player to use, we have to work through a resource pack, which also has its limitations.
-* Download (https://github.com/MiunaOshino/BioSignals-MinecraftLayer/releases)[the sample resource pack] provided in this repository. This will give you an example of the structure of a resource pack.
+* Download [the sample resource pack](https://github.com/MiunaOshino/BioSignals-MinecraftLayer/releases) provided in this repository. This will give you an example of the structure of a resource pack.
 ### Important files
 * pack.mcmeta: this file contains crucial information for the pack. **Do not edit the value "pack_format".** "description" can be changed to reflect the description of the pack, visible to the player.
 ### Adding an "image"
 * Due to Minecraft limitations without a client modification, the only way we can display images above a player is through items. Thus, we have to trick the player's game into displaying custom items for us. There are 4 crucial files for this : 
 
-1. assets/minecraft/models/item/barrier.json: to display a custom item, we need to change the data of an existing item. I have chosen the (https://minecraft.fandom.com/wiki/Barrier)[barrier] because of its appearance resembling the emoji 🚫 by default (which will be used if the resource pack does not load). The data that needs to be changed is "overrides", it is an array of objects that define conditions in which the texture can be replaced.
+1. assets/minecraft/models/item/barrier.json: to display a custom item, we need to change the data of an existing item. I have chosen the [barrier](https://minecraft.fandom.com/wiki/Barrier) because of its appearance resembling the emoji 🚫 by default (which will be used if the resource pack does not load). The data that needs to be changed is "overrides", it is an array of objects that define conditions in which the texture can be replaced.
    ```JSON
    "overrides": [
       {
@@ -92,4 +92,7 @@
    2. assets/biosignals/sounds/player/realtimeupdate/test.ogg: this is the sound file, which has to be in the OGG format.
 
 ## 4. server.properties
-   * This file in the server's root directory contains crucial settings for the server. A detailed documentation can be found at https://minecraft.fandom.com/wiki/Server.properties.
+   * This file in the server's root directory contains crucial settings for the server. A detailed documentation can be found at https://minecraft.fandom.com/wiki/Server.properties, but the parameters important for this plugin are : 
+   1. `resource-pack` : this parameter is an URL pointing to a downloadable file that contains the resource pack in ZIP form and needs to be hosted on a web server. e.g. `resource-pack=http://127.0.0.1/resources.zip`. It will be prompted to the players when they log in.
+   2. `require-resource-pack` : if this is true, players will be kicked if they decline downloading the resource pack.
+   3. `resource-pack-sha1` : this is a [sha1 checksum](https://emn178.github.io/online-tools/sha1_checksum.html) of the resource pack, essentially a condensation of its data that the game can compare it to to make sure it is the exact same file. This needs to be updated every time the resource pack is updated, as if the checksum does not match, the player will be prompted to redownload the resource pack, so it is our main tool to notice the player of an update.
