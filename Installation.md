@@ -194,6 +194,6 @@ In the resource pack, open the file `assets/biosignals/sounds.json`. This is a f
 
 ### 2. Adding the sound file
 Place the sound file, which has to be in OGG format, in `assets/biosignals/sounds/<path_added_in_previous step>`. For example : 
-`assets/biosignals/sounds/player/a_sound.ogg`
-`assets/biosignals/sounds/player/another_sound.ogg`
-`assets/biosignals/sounds/player/third_sound.ogg`
+* `assets/biosignals/sounds/player/a_sound.ogg`
+* `assets/biosignals/sounds/player/another_sound.ogg`
+* `assets/biosignals/sounds/player/third_sound.ogg`
