@@ -99,4 +99,46 @@
 
 ## 5. Adding an image
 ### 1. Registering the custom model ID
-       Eieuehj
+First, in the plugin configuration, **outside of the resource pack**, in plugins/BioSignals-MinecraftLayer/config.json, we need to map a name to our custom image. This is done by adding an entry in the JSON object"custom_model_data_map". For example :
+```JSON
+   {
+      "config_version": 1,
+      "material_override": "BARRIER",
+      "custom_model_data_map": {
+          "error": 1,
+          "an_image": 2,
+          "another_image": 3
+      }
+   }
+   ```
+**This is the name that will have to be sent by the database server for the image.** We also need to remember the number, which we will call the custom_model_data ID, that we assigned the name to for the next step : 
+### 2. Adding the custom model ID to the original item
+In the resource pack, open assets/minecraft/models/item/barrier.json ; adding a custom model can be done by adding another object in the "overrides" JSON array. For example : 
+```JSON
+   "overrides": [
+      {
+         "predicate":
+         {
+            "custom_model_data": 1
+         },
+         "model": "biosignals:item/error"
+      },
+      {
+         "predicate":
+         {
+            "custom_model_data": 2
+         },
+         "model": "biosignals:item/an_image"
+      },
+      {
+         "predicate":
+         {
+            "custom_model_data": 3
+         },
+         "model": "biosignals:item/another_image"
+      }
+   ]
+   ```
+Remember, this custom_model_data number was assigned to a name in the previous step, and will correspond to that name as well.
+### 3. Adding the image itself
+The image you want to display has to be in PNG format have a height equal to width, and preferably a power of 2 for minimal rendering issues (ex. 64x64, 128x128, 256x256). Place it in `assets/biosignals/textures/item/`, for example `assets/biosignals/textures/item/an_image.png`.
