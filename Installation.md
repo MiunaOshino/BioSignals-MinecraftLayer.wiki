@@ -10,12 +10,12 @@
 * After running the server successfully, a folder named "plugins" will be created. Download the dependency plugin [DecentHolograms](https://github.com/DecentSoftware-eu/DecentHolograms/releases) and place it in this folder. (This plugin was built against version 2.5.2 but newer versions should be compatible)
 * Download [the jar file from this plugin](https://github.com/MiunaOshino/BioSignals-MinecraftLayer/releases) and place it in the folder as well.
 
-## 3. Resource pack creation
+## 3. Resource pack structure
 * Due to Minecraft limitations, it is not possible to automatically download and play sounds and send them to the player to use, we have to work through a resource pack, which also has its limitations.
 * Download [the sample resource pack](https://github.com/MiunaOshino/BioSignals-MinecraftLayer/releases) provided in this repository. This will give you an example of the structure of a resource pack.
 ### Important files
 * pack.mcmeta: this file contains crucial information for the pack. **Do not edit the value "pack_format".** "description" can be changed to reflect the description of the pack, visible to the player.
-### Adding an "image"
+### Image resources
 * Due to Minecraft limitations without a client modification, the only way we can display images above a player is through items. Thus, we have to trick the player's game into displaying custom items for us. There are 4 crucial files for this : 
 
 1. assets/minecraft/models/item/barrier.json: to display a custom item, we need to change the data of an existing item. I have chosen the [barrier](https://minecraft.fandom.com/wiki/Barrier) because of its appearance resembling the emoji 🚫 by default (which will be used if the resource pack does not load). The data that needs to be changed is "overrides", it is an array of objects that define conditions in which the texture can be replaced.
@@ -64,7 +64,7 @@
 
    "custom_model_data_map" is an object containing all the custom model names, mapped to a custom_model_data. This will then be evaluated against file 1 in the list to find the corresponding model. Note that this specific variable does not need to exactly correspond to file 2 and 3's names, it is the name however that the plugin expects to receive from its database query, as "picture_url".
 
-### Adding a sound
+### Sound resources
 * There are only two files we need to worry about for sounds : 
 
 1. assets/biosignals/sounds.json: This is a file that contains the name and the path of all custom sounds of our plugin.
@@ -96,3 +96,7 @@
    1. `resource-pack` : this parameter is an URL pointing to a downloadable file that contains the resource pack in ZIP form and needs to be hosted on a web server. e.g. `resource-pack=http://127.0.0.1/resources.zip`. It will be prompted to the players when they log in.
    2. `require-resource-pack` : if this is true, players will be kicked if they decline downloading the resource pack.
    3. `resource-pack-sha1` : this is a [sha1 checksum](https://emn178.github.io/online-tools/sha1_checksum.html) of the resource pack, essentially a condensation of its data that the game can compare it to to make sure it is the exact same file. This needs to be updated every time the resource pack is updated, as if the checksum does not match, the player will be prompted to redownload the resource pack, so it is our main tool to notice the player of an update.
+
+## 5. Adding an image
+### 1. Registering the custom model ID
+       Eieuehj
