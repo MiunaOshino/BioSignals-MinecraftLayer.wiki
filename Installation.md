@@ -197,3 +197,12 @@ Place the sound file, which has to be in OGG format, in `assets/biosignals/sound
 * `assets/biosignals/sounds/player/a_sound.ogg`
 * `assets/biosignals/sounds/player/another_sound.ogg`
 * `assets/biosignals/sounds/player/third_sound.ogg`
+
+## 7. Updating the resource pack
+Once all the modifications to the files are complete, create a zip archive of the resource pack. Open a command line next to the server executable, and with it execute the program sha1sum.exe that I placed, with argument the resource pack. For example `sha1sum.exe resources.zip`. It will give you a long string that looks like `1f65ddd0d4e3c5ebaca306dd8a140f8a0c109162`, save it, we will call it the checksum.
+
+Upload the resource pack to a web server, accessible to direct download for players.
+
+Open `server.properties` next to the server executable. Locate the property `resource-pack`, set it to the URL to the resource pack that players can download. Locate the property `resource-pack-sha1`, set it to the checksum we got earlier.
+
+Finally, restart the server.
