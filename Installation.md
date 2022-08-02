@@ -191,6 +191,7 @@ In the resource pack, open the file `assets/biosignals/sounds.json`. This is a f
        }
    }
    ```
+The data that needs to be send by the server to play the sound is the text identifier, for example `entity.player.another_sound`.
 
 ### 2. Adding the sound file
 Place the sound file, which has to be in OGG format, in `assets/biosignals/sounds/<path_added_in_previous step>`. For example : 
