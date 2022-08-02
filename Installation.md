@@ -141,4 +141,17 @@ In the resource pack, open assets/minecraft/models/item/barrier.json ; adding a 
    ```
 Remember, this custom_model_data number was assigned to a name in the previous step, and will correspond to that name as well.
 ### 3. Adding the image itself
-The image you want to display has to be in PNG format have a height equal to width, and preferably a power of 2 for minimal rendering issues (ex. 64x64, 128x128, 256x256). Place it in `assets/biosignals/textures/item/`, for example `assets/biosignals/textures/item/an_image.png`.
+The image you want to display has to be in PNG format have a height equal to width, and preferably a power of 2 for minimal rendering issues (ex. 64x64, 128x128, 256x256). Place it in the resource pack under `assets/biosignals/textures/item/`, for example `assets/biosignals/textures/item/an_image.png`.
+
+### 4. Making a model file for the image
+This has to be a new file under `assets/biosignals/models/item/`, it has to be a json file and have its name correspond to a name in step 2. For example `assets/biosignals/models/item/an_image.json`. This image has to point to the image added in step 3. For example : 
+```JSON
+   {
+      "parent": "minecraft:item/generated",
+      "textures":
+      {
+         "layer0": "biosignals:item/an_image"
+      }
+   }
+   ```
+Replace `an_image` with the name of your image file without its extension.
