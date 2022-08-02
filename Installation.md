@@ -99,7 +99,7 @@
 
 ## 5. Adding an image
 ### 1. Registering the custom model ID
-First, in the plugin configuration, **outside of the resource pack**, in plugins/BioSignals-MinecraftLayer/config.json, we need to map a name to our custom image. This is done by adding an entry in the JSON object"custom_model_data_map". For example :
+First, in the plugin configuration, **outside of the resource pack**, in plugins/BioSignals-MinecraftLayer/config.json, we need to map a name to a unique number that will serve as an ID for our custom image. This is done by adding an entry in the JSON object "custom_model_data_map". For example :
 ```JSON
    {
       "config_version": 1,
@@ -155,3 +155,45 @@ This has to be a new file under `assets/biosignals/models/item/`, it has to be a
    }
    ```
 Replace `an_image` with the name of your image file without its extension.
+Move to section 7 for the steps on how to send the updated resources to the players.
+
+## 6. Adding sounds
+### 1. Registering a name for our sound
+In the resource pack, open the file `assets/biosignals/sounds.json`. This is a file that contains the name and the path of all custom sounds of our plugin. To add a sound, we need a text identifier for it, which has categories that are separated by dots (those are internal for minecraft and some examples can be found [here](https://minecraft.fandom.com/wiki/Sounds.json#Java_Edition_values)). This identifier will point to an object which contains "sounds", an array of sounds chosen at random every time the sound is called. In "name" is a part of the path to the filename for the sound, detailed in step 2. For example :
+```JSON
+   {
+       "entity.player.a_sound" :
+       {
+           "replace": "false",
+           "sounds": [
+               {
+                   "name": "biosignals:player/a_sound"
+               }
+           ]
+       },
+       "entity.player.another_sound" :
+       {
+           "replace": "false",
+           "sounds": [
+               {
+                   "name": "biosignals:player/another_sound"
+               }
+           ]
+       },
+       "entity.player.third_sound" :
+       {
+           "replace": "false",
+           "sounds": [
+               {
+                   "name": "biosignals:player/third_sound"
+               }
+           ]
+       }
+   }
+   ```
+
+### 2. Adding the sound file
+Place the sound file, which has to be in OGG format, in `assets/biosignals/sounds/<path_added_in_previous step>`. For example : 
+`assets/biosignals/sounds/player/a_sound.ogg`
+`assets/biosignals/sounds/player/another_sound.ogg`
+`assets/biosignals/sounds/player/third_sound.ogg`
